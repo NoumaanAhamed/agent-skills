@@ -18,7 +18,8 @@ Key concepts and entrypoints for the WordPress Abilities API:
 // 1. Register category first
 add_action( 'wp_abilities_api_categories_init', function() {
     wp_register_ability_category( 'my-plugin', [
-        'label' => __( 'My Plugin', 'my-plugin' ),
+        'label'       => __( 'My Plugin', 'my-plugin' ),
+        'description' => __( 'Abilities provided by My Plugin.', 'my-plugin' ),
     ] );
 } );
 
@@ -49,6 +50,13 @@ add_action( 'wp_abilities_api_init', function() {
 
 - `wp_register_ability_category( $category_id, $args )`
 - `wp_register_ability( $ability_id, $args )`
+
+## Key arguments for `wp_register_ability_category()`
+
+| Argument | Required? | Description |
+|----------|-----------|-------------|
+| `label` | **Required** | Human-readable name for UI (e.g., category headers in command palette). |
+| `description` | **Required** | What the category represents. Required for registration to succeed. |
 
 ## Key arguments for `wp_register_ability()`
 
